@@ -21,28 +21,24 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - name: Set up repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up tree-sitter
-        uses: tree-sitter/setup-action@v2
-        with:
-          install-lib: false
+        uses: tree-sitter/setup-action/cli@v2
 
       - name: Run tests
-        uses: tree-sitter/parser-test-action@v2
-        with:
-          test-rust: true
+        uses: tree-sitter/parser-test-action@v3
 
       - name: Clone nvim-treesitter runtime corpus
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: nvim-treesitter/nvim-treesitter
-          ref: main
+          ref: d86b5a1fd44471614162e03af641480136472313
           path: .tests/nvim-treesitter
           sparse-checkout: runtime/queries
 
       - name: Parse corpus
-        uses: tree-sitter/parse-action@v4
+        uses: tree-sitter/parse-action@v5
         with:
           files: .tests/nvim-treesitter/runtime/queries/*/*.scm
 
@@ -51,12 +47,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Set up repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up tree-sitter
-        uses: tree-sitter/setup-action@v2
-        with:
-          install-lib: false
+        uses: tree-sitter/setup-action/cli@v2
 
       - name: Build parser
         run: tree-sitter build
